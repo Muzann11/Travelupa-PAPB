@@ -1,164 +1,87 @@
+# Travelupa - Aplikasi Rekomendasi Wisata Android
 
-# Travelupa - Aplikasi Rekomendasi Tempat Wisata
+**Travelupa** adalah aplikasi mobile berbasis Android yang dirancang untuk membantu pengguna menemukan dan menyimpan rekomendasi tempat wisata menarik. Aplikasi ini menerapkan fitur autentikasi pengguna, penyimpanan data cloud real-time, dan manajemen data lokal yang efisien.
 
-**Nama = Risqi Achmad Fahreal**\
-**NIM = 235150201111048**
+---
 
-Aplikasi Android berbasis Jetpack Compose untuk menyimpan dan mengelola rekomendasi tempat wisata dengan integrasi Firebase dan Room Database.
+## 👨‍💻 Identitas Pengembang (Developer)
 
-## Deskripsi
+* **Nama** : Muhammad Fauzan
+* **NIM** : 235150201111044
+* **Kelas**: Pemrograman Aplikasi Perangkat Bergerak (PAPB)
 
-Travelupa adalah aplikasi yang membantu pengguna untuk menyimpan dan mengelola daftar tempat wisata yang ingin dikunjungi. Aplikasi ini dilengkapi dengan fitur upload gambar, penyimpanan lokal dengan Room Database, dan sinkronisasi dengan Firebase Cloud.
+---
 
-## Fitur Utama
+## 📱 Fitur Utama
 
-### 1. Autentikasi
-- Login dengan Firebase Authentication
-- Registrasi akun baru
-- Validasi email dan password
-- Logout dengan konfirmasi
+Aplikasi ini memiliki beberapa fitur unggulan yang dibangun menggunakan teknologi Android modern:
 
-### 2. Manajemen Tempat Wisata
-- Tambah tempat wisata baru
-- Upload gambar dari galeri
-- Deskripsi tempat wisata
-- Hapus tempat wisata dengan dropdown menu
-- List view dengan LazyColumn
+1.  **Authentication (Login & Register)**
+    * Pengguna dapat mendaftar akun baru dan masuk menggunakan email & password.
+    * Terintegrasi langsung dengan **Firebase Authentication** untuk keamanan akun.
+2.  **Dashboard Wisata (Real-time)**
+    * Menampilkan daftar tempat wisata yang tersimpan di server.
+    * Data diperbarui secara otomatis (*real-time*) menggunakan **Firebase Firestore**.
+3.  **Manajemen Data (CRUD)**
+    * Pengguna dapat **menambahkan** tempat wisata baru beserta foto dan deskripsi.
+    * Pengguna dapat **menghapus** data wisata yang sudah tidak diinginkan.
+4.  **Local Storage Support**
+    * Menerapkan arsitektur **Room Database** (Entity, DAO) untuk persiapan penyimpanan data lokal dan caching gambar.
+5.  **Modern UI**
+    * Antarmuka pengguna dibangun sepenuhnya menggunakan **Jetpack Compose** (Material Design).
+    * Navigasi antar layar yang mulus menggunakan **Navigation Compose**.
 
-### 3. Penyimpanan Data
-- **Firebase Firestore**: Penyimpanan data tempat wisata di cloud
-- **Firebase Storage**: Upload dan penyimpanan gambar
-- **Room Database**: Cache lokal untuk akses offline
-- Sinkronisasi otomatis antara lokal dan cloud
+---
 
-### 4. Galeri Lokal
-- Tampilkan semua gambar yang tersimpan di Room Database
-- Grid layout untuk preview gambar
-- Informasi detail gambar (ID, path, timestamp)
-- Hapus gambar dari database lokal
+## 🛠️ Teknologi & Library
 
-### 5. Navigation
-- Greeting Screen sebagai halaman awal
-- Login Screen untuk autentikasi
-- Register Screen untuk pendaftaran
-- Rekomendasi Tempat Screen sebagai halaman utama
-- Gallery Screen untuk manajemen gambar lokal
+Proyek ini dibangun menggunakan:
 
-## Teknologi yang Digunakan
+* **Bahasa**: Kotlin (100%)
+* **UI Toolkit**: Jetpack Compose (Material 2)
+* **Backend as a Service**: Firebase (Auth, Firestore, Storage)
+* **Local Database**: Room Database (SQLite Abstraction)
+* **Concurrency**: Kotlin Coroutines & Flow
+* **Image Loading**: Coil
+* **Architecture**: MVVM (Model-View-ViewModel) concept
 
-### Android Framework
-- **Jetpack Compose**: UI modern dan declarative
-- **Material Design 3**: Komponen UI yang konsisten
-- **Navigation Compose**: Navigasi antar screen
-- **Lifecycle & ViewModel**: State management
-- **Coroutines**: Asynchronous programming
+---
 
-### Database & Storage
-- **Room Database**: Local database dengan SQLite
-- **Firebase Firestore**: Cloud NoSQL database
-- **Firebase Storage**: Cloud storage untuk media files
-- **Firebase Authentication**: User authentication service
+## 📸 Tangkapan Layar (Screenshots)
 
-### Image Processing
-- **Coil**: Image loading library untuk Compose
-- **ActivityResult API**: Image picker dari galeri
-- **ContentResolver**: Akses file system Android
+| Halaman Login | Halaman Register | Dashboard Utama | Tambah Data |
+|:---:|:---:|:---:|:---:|
+| *(Tambahkan screenshot Login di sini)* | *(Tambahkan screenshot Register di sini)* | *(Tambahkan screenshot Home di sini)* | *(Tambahkan screenshot Dialog di sini)* |
 
-### Build Tools
-- **Gradle**: Build automation
-- **Kotlin**: Programming language
-- **KAPT**: Annotation processing untuk Room
+---
 
-## Struktur Proyek
+## 🚀 Cara Menjalankan (How to Run)
 
-```
-app/
-├── src/main/
-│   ├── java/com/example/travelupa/
-│   │   ├── MainActivity.kt
-│   │   ├── data/
-│   │   │   ├── dao/
-│   │   │   │   └── ImageDao.kt
-│   │   │   ├── database/
-│   │   │   │   └── AppDatabase.kt
-│   │   │   └── entity/
-│   │   │       └── ImageEntity.kt
-│   │   ├── navigation/
-│   │   │   └── Screen.kt
-│   │   ├── ui/
-│   │   │   ├── screen/
-│   │   │   │   ├── GreetingScreen.kt
-│   │   │   │   ├── LoginScreen.kt
-│   │   │   │   ├── RegisterScreen.kt
-│   │   │   │   ├── RekomendasiTempatScreen.kt
-│   │   │   │   └── GalleryScreen.kt
-│   │   │   └── theme/
-│   │   │       └── TravelupaTheme.kt
-│   │   └── utils/
-│   │       └── ImageUploadHelper.kt
-│   └── res/
-│       ├── drawable/
-│       │   ├── tumpak_sewu.png
-│       │   ├── gunung_bromo.png
-│       │   └── default_image.png
-│       └── values/
-│           ├── strings.xml
-│           └── colors.xml
-└── build.gradle.kts
-```
+Ikuti langkah-langkah ini untuk menjalankan proyek di komputer Anda:
 
-## Instalasi dan Konfigurasi
+1.  **Clone Repository**
+    ```bash
+    git clone [https://github.com/USERNAME_GITHUB_KAMU/NAMA_REPO.git](https://github.com/USERNAME_GITHUB_KAMU/NAMA_REPO.git)
+    ```
+2.  **Buka di Android Studio**
+    * Buka Android Studio, pilih **Open**, dan arahkan ke folder hasil clone.
+3.  **Sinkronisasi Gradle**
+    * Tunggu hingga proses *Gradle Sync* selesai.
+    * Pastikan koneksi internet stabil untuk mengunduh library Firebase.
+4.  **Konfigurasi Firebase**
+    * Pastikan file `google-services.json` sudah tersedia di dalam folder `app/`.
+    * *(Catatan: File ini sudah disertakan dalam repository untuk keperluan pengujian dosen).*
+5.  **Jalankan Aplikasi**
+    * Hubungkan HP Android atau nyalakan Emulator.
+    * Tekan tombol **Run (▶)**.
 
-### Prasyarat
-- Android Studio Hedgehog atau lebih baru
-- JDK 11 atau lebih tinggi
-- Android SDK API Level 24 (Android 7.0) minimum
-- Akun Firebase (gratis)
+---
 
-### Langkah Instalasi
+## ⚠️ Catatan Penting
 
-1. **Clone Repository**
-   ```bash
-   git clone https://github.com/username/travelupa.git
-   cd travelupa
-   ```
+* Aplikasi ini membutuhkan koneksi internet untuk Login dan mengambil data dari Firebase.
+* Jika terjadi error saat build, coba lakukan **Build > Clean Project** lalu **Rebuild Project**.
 
-2. **Konfigurasi Firebase**
-   - Buat project baru di [Firebase Console](https://console.firebase.google.com)
-   - Tambahkan aplikasi Android dengan package name: `com.example.travelupa`
-   - Download file `google-services.json`
-   - Letakkan file tersebut di folder `app/`
+---
 
-3. **Enable Firebase Services**
-   - Firebase Authentication: Enable Email/Password provider
-   - Firebase Firestore: Buat database dengan mode test
-   - Firebase Storage: Enable dengan security rules berikut:
-   
-   ```
-   rules_version = '2';
-   service firebase.storage {
-     match /b/{bucket}/o {
-       match /{allPaths=**} {
-         allow read, write: if request.auth != null;
-       }
-     }
-   }
-   ```
-
-4. **Firestore Security Rules**
-   ```
-   rules_version = '2';
-   service cloud.firestore {
-     match /databases/{database}/documents {
-       match /tempat_wisata/{document=**} {
-         allow read, write: if request.auth != null;
-       }
-     }
-   }
-   ```
-
-5. **Sync dan Build Project**
-   - Buka project di Android Studio
-   - Sync project dengan Gradle
-   - Build > Make Project
-   - Run di emulator atau device fisik
+*Dibuat untuk memenuhi Tugas Akhir Mata Kuliah Pemrograman Aplikasi Perangkat Bergerak.*
