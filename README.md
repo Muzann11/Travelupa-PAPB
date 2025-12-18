@@ -1,6 +1,6 @@
 # Proyek Individu: Pengembangan Aplikasi Perangkat Bergerak (PAPB)
 
-**Travelupa** adalah aplikasi rekomendasi wisata yang dikembangkan sebagai proyek tugas akhir mata kuliah Pengembangan Aplikasi Perangkat Bergerak.
+**Travelupa** adalah aplikasi rekomendasi wisata yang dikembangkan sebagai gabungan modul (pembelajaran) mata kuliah Pengembangan Aplikasi Perangkat Bergerak.
 
 ---
 
